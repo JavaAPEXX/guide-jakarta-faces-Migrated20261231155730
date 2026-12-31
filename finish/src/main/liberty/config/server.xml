@@ -1,0 +1,25 @@
+<server description="Sample Liberty server">
+
+    <featureManager>
+        <platform>jakartaee-10.0</platform>
+        <!-- tag::faces[] -->
+        <feature>faces</feature>
+        <!-- end::faces[] -->
+        <!-- tag::expressionLanguage[] -->
+        <feature>expressionLanguage</feature>
+        <!-- end::expressionLanguage[] -->
+        <!-- tag::cdi[] -->
+        <feature>cdi</feature>
+        <!-- end::cdi[] -->
+    </featureManager>
+
+    <variable name="http.port" defaultValue="9080"/>
+    <variable name="https.port" defaultValue="9443"/>
+
+    <httpEndpoint id="defaultHttpEndpoint" host="*"
+                  httpPort="${http.port}"
+                  httpsPort="${https.port}" />
+
+    <webApplication location="guide-jakarta-faces.war" contextRoot="/"/>
+
+</server>

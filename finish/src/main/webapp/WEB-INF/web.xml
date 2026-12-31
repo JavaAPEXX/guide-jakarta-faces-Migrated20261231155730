@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+
+    <context-param>
+        <!-- tag::project-stage[] -->
+        <param-name>jakarta.faces.PROJECT_STAGE</param-name>
+        <!-- end::project-stage[] -->
+        <!-- tag::project-stage-dev[] -->
+        <param-value>Development</param-value>
+        <!-- end::project-stage-dev[] -->
+    </context-param>
+
+    <!-- Faces Servlet Configuration -->
+    <!-- tag::servlet[] -->
+    <servlet>
+        <servlet-name>Faces Servlet</servlet-name>
+        <servlet-class>jakarta.faces.webapp.FacesServlet</servlet-class>
+        <!-- tag::load-on-startup[] -->
+        <load-on-startup>1</load-on-startup>
+        <!-- end::load-on-startup[] -->
+    </servlet>
+    <!-- end::servlet[] -->
+
+    <!-- Servlet Mapping -->
+    <!-- tag::servlet-mapping[] -->
+    <servlet-mapping>
+        <servlet-name>Faces Servlet</servlet-name>
+        <url-pattern>*.xhtml</url-pattern>
+    </servlet-mapping>
+    <!-- end::servlet-mapping[] -->
+
+</web-app>
